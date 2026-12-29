@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Digitrix Print Invoice & Packing Slip
- * Plugin URI:        https://digitrix.net
+ * Plugin URI:        https://digitrix.net/plugins/digitrix-print-invoice/
  * Description:       Print clean invoices and packing slips for WooCommerce orders from your browser. No PDF library needed.
  * Version:           1.0.0
  * Author:            Digitrix
