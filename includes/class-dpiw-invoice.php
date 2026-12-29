@@ -109,12 +109,12 @@ class DPIW_Invoice {
 	 */
 	public function handle_print_request() {
 		if ( ! current_user_can( 'edit_shop_orders' ) && ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'You do not have permission to print this document.', 'digitrix-print-invoice-woo' ) );
+			wp_die( esc_html__( 'You do not have permission to print this document.', 'digitrix-print-invoice' ) );
 		}
 
 		$order_id = isset( $_GET['order_id'] ) ? absint( wp_unslash( $_GET['order_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nonce verified below.
 		if ( $order_id <= 0 ) {
-			wp_die( esc_html__( 'Invalid order.', 'digitrix-print-invoice-woo' ) );
+			wp_die( esc_html__( 'Invalid order.', 'digitrix-print-invoice' ) );
 		}
 
 		check_admin_referer( 'dpiw_print_' . $order_id );
@@ -124,7 +124,7 @@ class DPIW_Invoice {
 		$order = wc_get_order( $order_id );
 
 		if ( ! $order instanceof WC_Order ) {
-			wp_die( esc_html__( 'Order not found.', 'digitrix-print-invoice-woo' ) );
+			wp_die( esc_html__( 'Order not found.', 'digitrix-print-invoice' ) );
 		}
 
 		$invoice_number = $this->get_or_create_invoice_number( $order );

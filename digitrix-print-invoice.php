@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Print Invoice & Packing Slip for WooCommerce — Digitrix
+ * Plugin Name:       Digitrix Print Invoice & Packing Slip
  * Plugin URI:        https://digitrix.net
  * Description:       Print clean invoices and packing slips for WooCommerce orders from your browser. No PDF library needed.
  * Version:           1.0.0
@@ -8,7 +8,7 @@
  * Author URI:        https://digitrix.net
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       digitrix-print-invoice-woo
+ * Text Domain:       digitrix-print-invoice
  * Domain Path:       /languages
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -49,7 +49,7 @@ function dpiw_woocommerce_missing_notice() {
 	<div class="notice notice-warning">
 		<p>
 			<?php
-			echo esc_html__( 'Print Invoice & Packing Slip for WooCommerce — Digitrix requires WooCommerce to be installed and active. The print features are disabled until WooCommerce is active.', 'digitrix-print-invoice-woo' );
+			echo esc_html__( 'Digitrix Print Invoice & Packing Slip requires WooCommerce to be installed and active. The print features are disabled until WooCommerce is active.', 'digitrix-print-invoice' );
 			?>
 		</p>
 	</div>
@@ -98,7 +98,7 @@ function dpiw_activate() {
 	$defaults = array(
 		'logo_url'      => '',
 		'shop_address'  => '',
-		'footer_note'   => __( 'Thank you for your business.', 'digitrix-print-invoice-woo' ),
+		'footer_note'   => __( 'Thank you for your business.', 'digitrix-print-invoice' ),
 		'invoice_prefix' => 'INV-',
 		'next_number'   => 1,
 	);

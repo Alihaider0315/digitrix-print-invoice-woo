@@ -30,7 +30,7 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 		<?php
 		printf(
 			/* translators: %s: order number. */
-			esc_html__( 'Packing Slip — Order %s', 'digitrix-print-invoice-woo' ),
+			esc_html__( 'Packing Slip — Order %s', 'digitrix-print-invoice' ),
 			esc_html( $order->get_order_number() )
 		);
 		?>
@@ -39,7 +39,7 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 </head>
 <body class="dpiw-document dpiw-packing-slip">
 	<div class="dpiw-toolbar no-print">
-		<button type="button" onclick="window.print();"><?php echo esc_html__( 'Print / Save as PDF', 'digitrix-print-invoice-woo' ); ?></button>
+		<button type="button" onclick="window.print();"><?php echo esc_html__( 'Print / Save as PDF', 'digitrix-print-invoice' ); ?></button>
 	</div>
 
 	<header class="dpiw-header">
@@ -53,17 +53,17 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 			<?php endif; ?>
 		</div>
 		<div class="dpiw-meta">
-			<h2><?php echo esc_html__( 'Packing Slip', 'digitrix-print-invoice-woo' ); ?></h2>
+			<h2><?php echo esc_html__( 'Packing Slip', 'digitrix-print-invoice' ); ?></h2>
 			<p>
-				<?php echo esc_html__( 'Order number:', 'digitrix-print-invoice-woo' ); ?>
+				<?php echo esc_html__( 'Order number:', 'digitrix-print-invoice' ); ?>
 				<strong><?php echo esc_html( $order->get_order_number() ); ?></strong>
 			</p>
 			<p>
-				<?php echo esc_html__( 'Invoice number:', 'digitrix-print-invoice-woo' ); ?>
+				<?php echo esc_html__( 'Invoice number:', 'digitrix-print-invoice' ); ?>
 				<?php echo esc_html( $invoice_number ); ?>
 			</p>
 			<p>
-				<?php echo esc_html__( 'Date:', 'digitrix-print-invoice-woo' ); ?>
+				<?php echo esc_html__( 'Date:', 'digitrix-print-invoice' ); ?>
 				<?php echo esc_html( wc_format_datetime( $order->get_date_created() ) ); ?>
 			</p>
 		</div>
@@ -71,7 +71,7 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 
 	<section class="dpiw-addresses">
 		<div class="dpiw-address">
-			<h3><?php echo esc_html__( 'Ship to', 'digitrix-print-invoice-woo' ); ?></h3>
+			<h3><?php echo esc_html__( 'Ship to', 'digitrix-print-invoice' ); ?></h3>
 			<?php if ( $order->get_formatted_shipping_address() ) : ?>
 				<p><?php echo wp_kses_post( $order->get_formatted_shipping_address( '<br/>' ) ); ?></p>
 			<?php else : ?>
@@ -82,18 +82,18 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 			<?php endif; ?>
 		</div>
 		<div class="dpiw-address">
-			<h3><?php echo esc_html__( 'Shipping method', 'digitrix-print-invoice-woo' ); ?></h3>
-			<p><?php echo esc_html( $order->get_shipping_method() ? $order->get_shipping_method() : __( '—', 'digitrix-print-invoice-woo' ) ); ?></p>
+			<h3><?php echo esc_html__( 'Shipping method', 'digitrix-print-invoice' ); ?></h3>
+			<p><?php echo esc_html( $order->get_shipping_method() ? $order->get_shipping_method() : __( '—', 'digitrix-print-invoice' ) ); ?></p>
 		</div>
 	</section>
 
 	<table class="dpiw-items">
 		<thead>
 			<tr>
-				<th><?php echo esc_html__( 'Item', 'digitrix-print-invoice-woo' ); ?></th>
-				<th><?php echo esc_html__( 'SKU', 'digitrix-print-invoice-woo' ); ?></th>
-				<th class="dpiw-qty"><?php echo esc_html__( 'Qty', 'digitrix-print-invoice-woo' ); ?></th>
-				<th class="dpiw-check"><?php echo esc_html__( 'Packed', 'digitrix-print-invoice-woo' ); ?></th>
+				<th><?php echo esc_html__( 'Item', 'digitrix-print-invoice' ); ?></th>
+				<th><?php echo esc_html__( 'SKU', 'digitrix-print-invoice' ); ?></th>
+				<th class="dpiw-qty"><?php echo esc_html__( 'Qty', 'digitrix-print-invoice' ); ?></th>
+				<th class="dpiw-check"><?php echo esc_html__( 'Packed', 'digitrix-print-invoice' ); ?></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -114,7 +114,7 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 
 	<?php if ( $order->get_customer_note() ) : ?>
 		<section class="dpiw-note">
-			<h3><?php echo esc_html__( 'Customer note', 'digitrix-print-invoice-woo' ); ?></h3>
+			<h3><?php echo esc_html__( 'Customer note', 'digitrix-print-invoice' ); ?></h3>
 			<p><?php echo nl2br( esc_html( $order->get_customer_note() ) ); ?></p>
 		</section>
 	<?php endif; ?>

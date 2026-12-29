@@ -30,7 +30,7 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 		<?php
 		printf(
 			/* translators: %s: invoice number. */
-			esc_html__( 'Invoice %s', 'digitrix-print-invoice-woo' ),
+			esc_html__( 'Invoice %s', 'digitrix-print-invoice' ),
 			esc_html( $invoice_number )
 		);
 		?>
@@ -39,7 +39,7 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 </head>
 <body class="dpiw-document dpiw-invoice">
 	<div class="dpiw-toolbar no-print">
-		<button type="button" onclick="window.print();"><?php echo esc_html__( 'Print / Save as PDF', 'digitrix-print-invoice-woo' ); ?></button>
+		<button type="button" onclick="window.print();"><?php echo esc_html__( 'Print / Save as PDF', 'digitrix-print-invoice' ); ?></button>
 	</div>
 
 	<header class="dpiw-header">
@@ -53,21 +53,21 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 			<?php endif; ?>
 		</div>
 		<div class="dpiw-meta">
-			<h2><?php echo esc_html__( 'Invoice', 'digitrix-print-invoice-woo' ); ?></h2>
+			<h2><?php echo esc_html__( 'Invoice', 'digitrix-print-invoice' ); ?></h2>
 			<p>
-				<?php echo esc_html__( 'Invoice number:', 'digitrix-print-invoice-woo' ); ?>
+				<?php echo esc_html__( 'Invoice number:', 'digitrix-print-invoice' ); ?>
 				<strong><?php echo esc_html( $invoice_number ); ?></strong>
 			</p>
 			<p>
-				<?php echo esc_html__( 'Order number:', 'digitrix-print-invoice-woo' ); ?>
+				<?php echo esc_html__( 'Order number:', 'digitrix-print-invoice' ); ?>
 				<strong><?php echo esc_html( $order->get_order_number() ); ?></strong>
 			</p>
 			<p>
-				<?php echo esc_html__( 'Date:', 'digitrix-print-invoice-woo' ); ?>
+				<?php echo esc_html__( 'Date:', 'digitrix-print-invoice' ); ?>
 				<?php echo esc_html( wc_format_datetime( $order->get_date_created() ) ); ?>
 			</p>
 			<p>
-				<?php echo esc_html__( 'Status:', 'digitrix-print-invoice-woo' ); ?>
+				<?php echo esc_html__( 'Status:', 'digitrix-print-invoice' ); ?>
 				<?php echo esc_html( wc_get_order_status_name( $order->get_status() ) ); ?>
 			</p>
 		</div>
@@ -75,7 +75,7 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 
 	<section class="dpiw-addresses">
 		<div class="dpiw-address">
-			<h3><?php echo esc_html__( 'Bill to', 'digitrix-print-invoice-woo' ); ?></h3>
+			<h3><?php echo esc_html__( 'Bill to', 'digitrix-print-invoice' ); ?></h3>
 			<p><?php echo wp_kses_post( $order->get_formatted_billing_address( '<br/>' ) ); ?></p>
 			<?php if ( $order->get_billing_email() ) : ?>
 				<p><?php echo esc_html( $order->get_billing_email() ); ?></p>
@@ -85,11 +85,11 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 			<?php endif; ?>
 		</div>
 		<div class="dpiw-address">
-			<h3><?php echo esc_html__( 'Ship to', 'digitrix-print-invoice-woo' ); ?></h3>
+			<h3><?php echo esc_html__( 'Ship to', 'digitrix-print-invoice' ); ?></h3>
 			<?php if ( $order->get_formatted_shipping_address() ) : ?>
 				<p><?php echo wp_kses_post( $order->get_formatted_shipping_address( '<br/>' ) ); ?></p>
 			<?php else : ?>
-				<p><?php echo esc_html__( 'Same as billing address.', 'digitrix-print-invoice-woo' ); ?></p>
+				<p><?php echo esc_html__( 'Same as billing address.', 'digitrix-print-invoice' ); ?></p>
 			<?php endif; ?>
 		</div>
 	</section>
@@ -97,10 +97,10 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 	<table class="dpiw-items">
 		<thead>
 			<tr>
-				<th><?php echo esc_html__( 'Item', 'digitrix-print-invoice-woo' ); ?></th>
-				<th class="dpiw-qty"><?php echo esc_html__( 'Qty', 'digitrix-print-invoice-woo' ); ?></th>
-				<th class="dpiw-price"><?php echo esc_html__( 'Price', 'digitrix-print-invoice-woo' ); ?></th>
-				<th class="dpiw-total"><?php echo esc_html__( 'Total', 'digitrix-print-invoice-woo' ); ?></th>
+				<th><?php echo esc_html__( 'Item', 'digitrix-print-invoice' ); ?></th>
+				<th class="dpiw-qty"><?php echo esc_html__( 'Qty', 'digitrix-print-invoice' ); ?></th>
+				<th class="dpiw-price"><?php echo esc_html__( 'Price', 'digitrix-print-invoice' ); ?></th>
+				<th class="dpiw-total"><?php echo esc_html__( 'Total', 'digitrix-print-invoice' ); ?></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -113,7 +113,7 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 					<td>
 						<?php echo esc_html( $item->get_name() ); ?>
 						<?php if ( '' !== $sku ) : ?>
-							<br /><small><?php echo esc_html__( 'SKU:', 'digitrix-print-invoice-woo' ) . ' ' . esc_html( $sku ); ?></small>
+							<br /><small><?php echo esc_html__( 'SKU:', 'digitrix-print-invoice' ) . ' ' . esc_html( $sku ); ?></small>
 						<?php endif; ?>
 						<?php
 						$meta_data = $item->get_formatted_meta_data( '_', true );
@@ -133,12 +133,12 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 	<table class="dpiw-totals">
 		<tbody>
 			<tr>
-				<th><?php echo esc_html__( 'Subtotal', 'digitrix-print-invoice-woo' ); ?></th>
+				<th><?php echo esc_html__( 'Subtotal', 'digitrix-print-invoice' ); ?></th>
 				<td><?php echo wp_kses_post( wc_price( $order->get_subtotal(), array( 'currency' => $order->get_currency() ) ) ); ?></td>
 			</tr>
 			<?php foreach ( $order->get_items( 'shipping' ) as $shipping_item ) : ?>
 				<tr>
-					<th><?php echo esc_html__( 'Shipping', 'digitrix-print-invoice-woo' ) . ' — ' . esc_html( $shipping_item->get_name() ); ?></th>
+					<th><?php echo esc_html__( 'Shipping', 'digitrix-print-invoice' ) . ' — ' . esc_html( $shipping_item->get_name() ); ?></th>
 					<td><?php echo wp_kses_post( wc_price( $shipping_item->get_total(), array( 'currency' => $order->get_currency() ) ) ); ?></td>
 				</tr>
 			<?php endforeach; ?>
@@ -150,12 +150,12 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 			<?php endforeach; ?>
 			<?php if ( (float) $order->get_total_discount() > 0 ) : ?>
 				<tr>
-					<th><?php echo esc_html__( 'Discount', 'digitrix-print-invoice-woo' ); ?></th>
+					<th><?php echo esc_html__( 'Discount', 'digitrix-print-invoice' ); ?></th>
 					<td><?php echo wp_kses_post( wc_price( $order->get_total_discount(), array( 'currency' => $order->get_currency() ) ) ); ?></td>
 				</tr>
 			<?php endif; ?>
 			<tr class="dpiw-grand-total">
-				<th><?php echo esc_html__( 'Total', 'digitrix-print-invoice-woo' ); ?></th>
+				<th><?php echo esc_html__( 'Total', 'digitrix-print-invoice' ); ?></th>
 				<td><?php echo wp_kses_post( wc_price( $order->get_total(), array( 'currency' => $order->get_currency() ) ) ); ?></td>
 			</tr>
 		</tbody>
@@ -163,13 +163,13 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 
 	<?php if ( $order->get_payment_method_title() ) : ?>
 		<p class="dpiw-payment">
-			<?php echo esc_html__( 'Payment method:', 'digitrix-print-invoice-woo' ) . ' ' . esc_html( $order->get_payment_method_title() ); ?>
+			<?php echo esc_html__( 'Payment method:', 'digitrix-print-invoice' ) . ' ' . esc_html( $order->get_payment_method_title() ); ?>
 		</p>
 	<?php endif; ?>
 
 	<?php if ( $order->get_customer_note() ) : ?>
 		<section class="dpiw-note">
-			<h3><?php echo esc_html__( 'Customer note', 'digitrix-print-invoice-woo' ); ?></h3>
+			<h3><?php echo esc_html__( 'Customer note', 'digitrix-print-invoice' ); ?></h3>
 			<p><?php echo nl2br( esc_html( $order->get_customer_note() ) ); ?></p>
 		</section>
 	<?php endif; ?>

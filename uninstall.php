@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall cleanup for Print Invoice & Packing Slip for WooCommerce — Digitrix.
+ * Uninstall cleanup for Digitrix Print Invoice & Packing Slip.
  *
  * Removes the plugin settings option. Per-order invoice numbers stored in
  * order meta are intentionally left in place so historical documents and

@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings for Print Invoice & Packing Slip for WooCommerce — Digitrix.
+ * Settings for Digitrix Print Invoice & Packing Slip.
  *
  * @package DigitrixPrintInvoiceWoo
  */
@@ -90,8 +90,8 @@ class DPIW_Settings {
 	public function register_menu() {
 		add_submenu_page(
 			'woocommerce',
-			__( 'Print Invoice', 'digitrix-print-invoice-woo' ),
-			__( 'Print Invoice', 'digitrix-print-invoice-woo' ),
+			__( 'Print Invoice', 'digitrix-print-invoice' ),
+			__( 'Print Invoice', 'digitrix-print-invoice' ),
 			'manage_woocommerce',
 			'dpiw-settings',
 			array( $this, 'render_page' )
@@ -116,16 +116,16 @@ class DPIW_Settings {
 
 		add_settings_section(
 			'dpiw_main_section',
-			__( 'Shop details shown on printed documents', 'digitrix-print-invoice-woo' ),
+			__( 'Shop details shown on printed documents', 'digitrix-print-invoice' ),
 			'__return_false',
 			'dpiw-settings'
 		);
 
-		add_settings_field( 'logo_url', __( 'Logo URL', 'digitrix-print-invoice-woo' ), array( $this, 'field_logo_url' ), 'dpiw-settings', 'dpiw_main_section' );
-		add_settings_field( 'shop_address', __( 'Shop address', 'digitrix-print-invoice-woo' ), array( $this, 'field_shop_address' ), 'dpiw-settings', 'dpiw_main_section' );
-		add_settings_field( 'footer_note', __( 'Footer note', 'digitrix-print-invoice-woo' ), array( $this, 'field_footer_note' ), 'dpiw-settings', 'dpiw_main_section' );
-		add_settings_field( 'invoice_prefix', __( 'Invoice prefix', 'digitrix-print-invoice-woo' ), array( $this, 'field_invoice_prefix' ), 'dpiw-settings', 'dpiw_main_section' );
-		add_settings_field( 'next_number', __( 'Next invoice number', 'digitrix-print-invoice-woo' ), array( $this, 'field_next_number' ), 'dpiw-settings', 'dpiw_main_section' );
+		add_settings_field( 'logo_url', __( 'Logo URL', 'digitrix-print-invoice' ), array( $this, 'field_logo_url' ), 'dpiw-settings', 'dpiw_main_section' );
+		add_settings_field( 'shop_address', __( 'Shop address', 'digitrix-print-invoice' ), array( $this, 'field_shop_address' ), 'dpiw-settings', 'dpiw_main_section' );
+		add_settings_field( 'footer_note', __( 'Footer note', 'digitrix-print-invoice' ), array( $this, 'field_footer_note' ), 'dpiw-settings', 'dpiw_main_section' );
+		add_settings_field( 'invoice_prefix', __( 'Invoice prefix', 'digitrix-print-invoice' ), array( $this, 'field_invoice_prefix' ), 'dpiw-settings', 'dpiw_main_section' );
+		add_settings_field( 'next_number', __( 'Next invoice number', 'digitrix-print-invoice' ), array( $this, 'field_next_number' ), 'dpiw-settings', 'dpiw_main_section' );
 	}
 
 	/**
@@ -171,7 +171,7 @@ class DPIW_Settings {
 			'<p class="description">%3$s</p>',
 			esc_attr( self::OPTION_KEY ),
 			esc_url( $value ),
-			esc_html__( 'Leave the saved value empty to fall back to your Customizer site logo at print time.', 'digitrix-print-invoice-woo' )
+			esc_html__( 'Leave the saved value empty to fall back to your Customizer site logo at print time.', 'digitrix-print-invoice' )
 		);
 	}
 
@@ -225,7 +225,7 @@ class DPIW_Settings {
 			'<p class="description">%3$s</p>',
 			esc_attr( self::OPTION_KEY ),
 			absint( self::get( 'next_number', 1 ) ),
-			esc_html__( 'The next new invoice will use this number, then it increases by one.', 'digitrix-print-invoice-woo' )
+			esc_html__( 'The next new invoice will use this number, then it increases by one.', 'digitrix-print-invoice' )
 		);
 	}
 
@@ -236,11 +236,11 @@ class DPIW_Settings {
 	 */
 	public function render_page() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'digitrix-print-invoice-woo' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'digitrix-print-invoice' ) );
 		}
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html__( 'Print Invoice — Settings', 'digitrix-print-invoice-woo' ); ?></h1>
+			<h1><?php echo esc_html__( 'Print Invoice — Settings', 'digitrix-print-invoice' ); ?></h1>
 			<form method="post" action="options.php">
 				<?php
 				settings_fields( 'dpiw_settings_group' );

@@ -82,14 +82,14 @@ class DPIW_Admin {
 
 		$actions['dpiw_invoice'] = array(
 			'url'    => DPIW_Invoice::get_print_url( $order_id, 'invoice' ),
-			'name'   => __( 'Print Invoice', 'digitrix-print-invoice-woo' ),
+			'name'   => __( 'Print Invoice', 'digitrix-print-invoice' ),
 			'action' => 'dpiw-invoice',
 			'target' => '_blank',
 		);
 
 		$actions['dpiw_packing_slip'] = array(
 			'url'    => DPIW_Invoice::get_print_url( $order_id, 'packing-slip' ),
-			'name'   => __( 'Print Packing Slip', 'digitrix-print-invoice-woo' ),
+			'name'   => __( 'Print Packing Slip', 'digitrix-print-invoice' ),
 			'action' => 'dpiw-packing-slip',
 			'target' => '_blank',
 		);
@@ -109,7 +109,7 @@ class DPIW_Admin {
 
 		add_meta_box(
 			'dpiw-print-box',
-			__( 'Print documents — Digitrix', 'digitrix-print-invoice-woo' ),
+			__( 'Print documents — Digitrix', 'digitrix-print-invoice' ),
 			array( $this, 'render_meta_box' ),
 			$screen,
 			'side',
@@ -133,12 +133,12 @@ class DPIW_Admin {
 		}
 
 		if ( ! $order instanceof WC_Order ) {
-			echo '<p>' . esc_html__( 'Save the order first to print documents.', 'digitrix-print-invoice-woo' ) . '</p>';
+			echo '<p>' . esc_html__( 'Save the order first to print documents.', 'digitrix-print-invoice' ) . '</p>';
 			return;
 		}
 
 		if ( ! current_user_can( 'edit_shop_orders' ) && ! current_user_can( 'manage_woocommerce' ) ) {
-			echo '<p>' . esc_html__( 'You do not have permission to print documents for this order.', 'digitrix-print-invoice-woo' ) . '</p>';
+			echo '<p>' . esc_html__( 'You do not have permission to print documents for this order.', 'digitrix-print-invoice' ) . '</p>';
 			return;
 		}
 
@@ -149,12 +149,12 @@ class DPIW_Admin {
 		?>
 		<p>
 			<a class="button button-primary" target="_blank" rel="noopener" href="<?php echo esc_url( $invoice_url ); ?>">
-				<?php echo esc_html__( 'Print Invoice', 'digitrix-print-invoice-woo' ); ?>
+				<?php echo esc_html__( 'Print Invoice', 'digitrix-print-invoice' ); ?>
 			</a>
 		</p>
 		<p>
 			<a class="button" target="_blank" rel="noopener" href="<?php echo esc_url( $packing_url ); ?>">
-				<?php echo esc_html__( 'Print Packing Slip', 'digitrix-print-invoice-woo' ); ?>
+				<?php echo esc_html__( 'Print Packing Slip', 'digitrix-print-invoice' ); ?>
 			</a>
 		</p>
 		<?php if ( is_string( $invoice_number ) && '' !== $invoice_number ) : ?>
@@ -162,7 +162,7 @@ class DPIW_Admin {
 				<?php
 				printf(
 					/* translators: %s: invoice number. */
-					esc_html__( 'Invoice number: %s', 'digitrix-print-invoice-woo' ),
+					esc_html__( 'Invoice number: %s', 'digitrix-print-invoice' ),
 					esc_html( $invoice_number )
 				);
 				?>

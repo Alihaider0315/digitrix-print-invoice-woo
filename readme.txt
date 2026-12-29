@@ -1,4 +1,4 @@
-=== Print Invoice & Packing Slip for WooCommerce — Digitrix ===
+=== Digitrix Print Invoice & Packing Slip ===
 Contributors: digitrixplugins
 Tags: woocommerce, invoice, packing slip, print invoice, order invoice
 Requires at least: 6.0
@@ -12,7 +12,7 @@ Print clean invoices and packing slips for WooCommerce orders straight from your
 
 == Description ==
 
-Print Invoice & Packing Slip for WooCommerce — Digitrix adds simple, print-ready documents to your WooCommerce store:
+Digitrix Print Invoice & Packing Slip adds simple, print-ready documents to your WooCommerce store:
 
 * **Print Invoice** and **Print Packing Slip** buttons on the orders list and on each single order screen.
 * A clean print layout that works with your browser's Print / Save as PDF dialog.
@@ -28,7 +28,7 @@ This plugin contacts no external service, contains no tracking, and sends no dat
 
 == Installation ==
 
-1. Upload the `digitrix-print-invoice-woo` folder to `/wp-content/plugins/`, or install the plugin through the WordPress plugins screen.
+1. Upload the `digitrix-print-invoice` folder to `/wp-content/plugins/`, or install the plugin through the WordPress plugins screen.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must be installed and active.
 3. Go to **WooCommerce → Print Invoice** to set your logo, shop address, footer note and invoice numbering.
 4. Open any order and use **Print Invoice** or **Print Packing Slip**.
