@@ -1,8 +1,8 @@
 === Print Invoice & Packing Slip for WooCommerce — Digitrix ===
-Contributors: digitrix
+Contributors: digitrixplugins
 Tags: woocommerce, invoice, packing slip, print invoice, order invoice
 Requires at least: 6.0
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -21,6 +21,10 @@ Print Invoice & Packing Slip for WooCommerce — Digitrix adds simple, print-rea
 * Full item, shipping, tax, discount and total breakdown on invoices; prices are hidden on packing slips, which include SKU, quantity and a "packed" checkbox column.
 
 Printing requires the `edit_shop_orders` or `manage_woocommerce` capability and every print link is protected with a nonce.
+
+== Privacy and external services ==
+
+This plugin contacts no external service, contains no tracking, and sends no data anywhere. Invoices are generated on your own site and printed through the browser. The plugin stores its settings and, on each order that is printed, the assigned invoice number.
 
 == Installation ==
 
