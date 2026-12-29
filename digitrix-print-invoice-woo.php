@@ -28,16 +28,6 @@ define( 'DPIW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DPIW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 /**
- * Load the plugin text domain for translations.
- *
- * @return void
- */
-function dpiw_load_textdomain() {
-	load_plugin_textdomain( 'digitrix-print-invoice-woo', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-}
-add_action( 'plugins_loaded', 'dpiw_load_textdomain', 1 );
-
-/**
  * Check whether WooCommerce is active.
  *
  * @return bool

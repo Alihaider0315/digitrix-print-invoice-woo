@@ -119,7 +119,7 @@ $print_css_url = DPIW_PLUGIN_URL . 'assets/css/print.css';
 						$meta_data = $item->get_formatted_meta_data( '_', true );
 						foreach ( $meta_data as $meta ) :
 							?>
-							<br /><small><?php echo esc_html( wp_strip_all_tags( $meta->display_key . ': ' . $meta->display_value ) ); ?></small>
+							<br /><small><?php echo esc_html( html_entity_decode( wp_strip_all_tags( $meta->display_key . ': ' . $meta->display_value ), ENT_QUOTES, 'UTF-8' ) ); ?></small>
 						<?php endforeach; ?>
 					</td>
 					<td class="dpiw-qty"><?php echo esc_html( (string) $item->get_quantity() ); ?></td>
