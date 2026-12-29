@@ -1,0 +1,42 @@
+/* Print Invoice & Packing Slip for WooCommerce — Digitrix */
+* { box-sizing: border-box; }
+body.dpiw-document {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: #111;
+	margin: 0;
+	padding: 32px;
+	font-size: 14px;
+	line-height: 1.5;
+}
+.dpiw-toolbar { margin-bottom: 24px; }
+.dpiw-toolbar button {
+	background: #111; color: #fff; border: 0; padding: 10px 18px;
+	border-radius: 4px; cursor: pointer; font-size: 14px;
+}
+.dpiw-header { display: flex; justify-content: space-between; gap: 32px; border-bottom: 2px solid #111; padding-bottom: 16px; }
+.dpiw-logo { max-width: 180px; max-height: 80px; display: block; margin-bottom: 8px; }
+.dpiw-shop h1 { margin: 0 0 4px; font-size: 24px; }
+.dpiw-shop-address { margin: 0; color: #444; }
+.dpiw-meta { text-align: right; }
+.dpiw-meta h2 { margin: 0 0 8px; font-size: 20px; text-transform: uppercase; letter-spacing: .04em; }
+.dpiw-meta p { margin: 2px 0; }
+.dpiw-addresses { display: flex; gap: 32px; margin: 24px 0; }
+.dpiw-address { flex: 1; }
+.dpiw-address h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #555; }
+.dpiw-address p { margin: 2px 0; }
+table.dpiw-items { width: 100%; border-collapse: collapse; margin: 16px 0; }
+table.dpiw-items th, table.dpiw-items td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+table.dpiw-items thead th { border-bottom: 2px solid #111; }
+.dpiw-qty, .dpiw-price, .dpiw-total, .dpiw-check { text-align: right !important; }
+table.dpiw-totals { width: 320px; margin-left: auto; border-collapse: collapse; }
+table.dpiw-totals th, table.dpiw-totals td { padding: 6px 8px; text-align: right; }
+table.dpiw-totals th { text-align: left; font-weight: normal; }
+.dpiw-grand-total th, .dpiw-grand-total td { border-top: 2px solid #111; font-weight: 700; font-size: 16px; }
+.dpiw-checkbox { display: inline-block; width: 16px; height: 16px; border: 1.5px solid #111; border-radius: 2px; }
+.dpiw-note { margin-top: 24px; }
+.dpiw-footer { margin-top: 32px; border-top: 1px solid #ddd; padding-top: 12px; color: #444; text-align: center; }
+@media print {
+	.no-print, .dpiw-toolbar { display: none !important; }
+	body.dpiw-document { padding: 0; }
+	@page { margin: 18mm; }
+}

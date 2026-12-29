@@ -1,0 +1,6 @@
+/* Admin order action icons for Digitrix Print Invoice. */
+.widefat .column-wc_actions a.dpiw-invoice::after,
+.widefat .column-wc_actions a.dpiw-packing-slip::after {
+	font-family: Dashicons, sans-serif;
+}
+#dpiw-print-box .button { width: 100%; text-align: center; }
